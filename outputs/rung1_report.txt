@@ -1,0 +1,38 @@
+======================================================================
+RUNG-1 ANALYSIS — women 40-74, 'Autres cancers', granular cells
+======================================================================
+rows=19089  depts=101  years=2015-2023
+NS cells=65  NS rate=0.341%
+NS concentration: 65 NS cells across 2 départements (top: {'976': 61, '48': 4})
+NAIVE twin: NS imputed at cap count=10 (largest value consistent with <11).
+
+── Fitting CENSORED model ──
+  divergences=0/4000   max R-hat=1.0100   min ESS(bulk)=705
+  worst params: sigma_dept=1.010(ess879), alpha_dept[74]=1.000(ess3301), alpha_dept[72]=1.000(ess2989), alpha_dept[71]=1.000(ess3404), alpha_dept[70]=1.000(ess3549)
+  netcdf save failed (ImportError); saved outputs/trace_censored.pkl
+
+── Fitting NAIVE model ──
+  divergences=0/4000   max R-hat=1.0100   min ESS(bulk)=773
+  worst params: mu_global=1.010(ess773), alpha_dept[49]=1.000(ess3309), alpha_dept[73]=1.000(ess3488), alpha_dept[72]=1.000(ess3169), alpha_dept[71]=1.000(ess3780)
+  netcdf save failed (ImportError); saved outputs/trace_naive.pkl
+
+── Figure A: posterior intervals (real data) ──
+  Mayotte 94%-band width: censored=0.217pp  naive=0.217pp  (censored/naive=1.00x)
+  Mayotte median p: censored=1.042%  naive=1.252%
+  saved posterior-intervals-approach1.png
+
+── Figure B: reliability + ECE (synthetic-label evaluation) ──
+  synthetic anomaly prevalence: 29.8%   eval cells (pooled): 76356
+  AUC (discrimination): censored=0.8837   naive=0.8832
+  ECE  all cells:      censored=0.0441   naive=0.0440   (naive-censored=-0.0001)
+  ECE  low-pop cells:  censored=0.0422   naive=0.0417   (naive-censored=-0.0005)
+  VERDICT (overall): naive is NOT meaningfully worse (Δ within noise)
+  VERDICT (low-pop): no meaningful gap even on censoring-prone cells
+  saved reliability-diagram.png
+
+── Figure C: init cliff (exact binom.logcdf) ──
+  logF(10) at p0=0.018, Npop=  2080: -16.2  (finite)
+  logF(10) at p0=0.018, Npop= 20000: -319.0  (finite)
+  logF(10) at p0=0.018, Npop= 84660: -inf  → underflow
+  saved init-cliff.png
+

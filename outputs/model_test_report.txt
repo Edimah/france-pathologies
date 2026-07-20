@@ -1,0 +1,24 @@
+================================================================
+APPROACH 1 (women-only 40-74)
+  Rows in model data: 19089
+  NS rate: 0.3%
+  Prior mu: Normal(-4.0, 1.0)
+  Initial logp: -1779422.29  [finite]
+  Censoring term finite: yes (0/65 cells -inf)
+  Tiny sample (50 draws): completed (0 divergences, NaN=False)
+  Verdict: ready for full inference
+
+APPROACH 2 (full granular + age+sex covariates)
+  Rows in model data: 109080
+  NS rate: 12.1%
+  N age levels: 20   N sex levels: 2
+  Prior mu: Normal(-3.5, 1.0)
+  Initial logp: -inf  [-inf]
+  Censoring term finite: no (7082/13154 cells -inf)
+    underflow cells Npop: min=2310 max=74100 median=9260
+    (these are large-pop NS cells: P(Y<=10) rounds to 0 → log=-inf)
+  Tiny sample (50 draws): skipped — non-finite logp would block NUTS init
+  Verdict: needs further tuning (prior raises p; -inf at init)
+
+================================================================
+RECOMMENDATION: Approach 1 — finite logp and clean tiny sample; Approach 2 not ready.

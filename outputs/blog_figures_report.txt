@@ -1,0 +1,48 @@
+loading cached subset (auc_cache.pkl) …
+  rows=19089  depts=101  years=2015-2023
+  NS cells=65  NS rate=0.341%
+  NS concentration: {'976': 61, '48': 4}
+
+── Figure 1: redacted table ──
+  saved redacted-table.png
+  rows shown: 7, of which NS: 3
+
+── Figure 2: what predicts a blank — size, or count? ──
+  saved ns-threshold-floor.png
+  withheld share, smallest→largest population decile: 13.1% → 0.8%
+  withheld share, smallest→largest expected-count decile: 92.6% → 0.0%
+  cells used: 109,080   overall withheld: 12.1%
+
+── Figure 3: NS rate map ──
+  saved ns-rate-map.png
+  highest NS rate: 976=72.9%, 48=37.9%, 973=37.6%, 23=32.2%, 90=29.2%
+  national NS rate (this pathology, granular): 12.1%
+
+── Figure 4: shrinkage dot-plot ──
+  saved shrinkage-dotplot.png
+  national level = 2.236%
+  largest pull: 973 1.31→1.70%, 974 1.45→1.79%, 976 0.73→1.04%
+
+── Figure 5: censoring number line ──
+  saved censoring-numberline.png
+
+── Figures 6 & 7: the correction ──
+  saved mayotte-bars.png
+  Mayotte: naive=1.252%  censored=1.042%  → 16.8% downward correction  (61 NS cells, 32%)
+  Nord:    naive=2.236%  censored=2.237%  (0 NS cells)
+  saved posterior-intervals.png
+  Mayotte 94% band width: censored=0.217pp  naive=0.217pp (ratio 1.00×)
+
+── Figure 8: reliability diagram ──
+  saved reliability-diagram.png
+  synthetic anomaly prevalence=29.8%  eval cells=76,356
+  AUC: censored=0.8837  naive=0.8832
+  ECE all cells: censored=0.0441  naive=0.0440  (Δ=-0.0001)
+  ECE thin cells: censored=0.0422  naive=0.0417  (Δ=-0.0005)
+
+── Figure 9: init cliff ──
+  saved init-cliff.png
+  Npop=  2080: log P(count≤10) at p₀ = -16.2  (finite)
+  Npop= 20000: log P(count≤10) at p₀ = -319.0  (finite)
+  Npop= 84660: log P(count≤10) at p₀ = -inf  → underflow
+
