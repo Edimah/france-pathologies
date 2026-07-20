@@ -45,7 +45,7 @@ from data_loading_pattern import (
 
 # ── config ────────────────────────────────────────────────────────────────────
 OUT = Path("outputs"); OUT.mkdir(exist_ok=True)
-BLOG_IMG = Path("/Users/edimahsynesius/projects/website/assets/img")
+BLOG_IMG = Path(os.environ.get("BLOG_IMG", "../website/assets/img")).expanduser()
 BLOG_IMG.mkdir(parents=True, exist_ok=True)
 
 THRESHOLD = 11                       # NS rule: count < 11 suppressed

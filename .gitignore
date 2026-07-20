@@ -16,3 +16,6 @@ outputs/*
 
 # macOS
 .DS_Store
+
+# Superseded draft outline, kept locally, not tracked
+scripts/04_post_outline.md

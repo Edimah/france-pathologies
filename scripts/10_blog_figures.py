@@ -16,6 +16,7 @@ Numbers printed at the end are the ones that belong in the captions.
 
 Data: Cnam Cartographie des pathologies, data.ameli.fr, ODbL.
 """
+import os
 from pathlib import Path
 import pickle
 
@@ -39,7 +40,7 @@ from data_loading_pattern import (
 apply_style()
 
 OUT = Path("outputs"); OUT.mkdir(exist_ok=True)
-BLOG = Path("/Users/edimahsynesius/projects/website/assets/img")
+BLOG = Path(os.environ.get("BLOG_IMG", "../website/assets/img")).expanduser()
 BLOG.mkdir(parents=True, exist_ok=True)
 
 THRESHOLD = 11
